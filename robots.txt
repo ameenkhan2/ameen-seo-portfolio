@@ -1,0 +1,8 @@
+# Muhammad Ameen — SEO Portfolio
+# Allow full crawl and indexing of all public content.
+
+User-agent: *
+Allow: /
+
+# Add your production URL below once the site is deployed, e.g.
+# Sitemap: https://www.yourdomain.com/sitemap.xml

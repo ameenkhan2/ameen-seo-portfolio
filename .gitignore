@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Logs & local tooling
+*.log
+npm-debug.log*
+
+# Deployment caches
+.vercel
+.netlify
+out/
+
+# Node (not used here, but safe to keep)
+node_modules/
+
+# Local env
+.env
+.env.local
