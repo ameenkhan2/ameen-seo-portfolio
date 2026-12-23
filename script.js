@@ -7,17 +7,43 @@
 
   const $  = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Sticky header shadow ---------- */
-  const header = $('#siteHeader');
-  const toTop  = $('#toTop');
+  /* ---------- Theme (light / dark) ---------- */
+  const themeBtn = $('#themeToggle');
+  const getTheme = () => document.documentElement.getAttribute('data-theme') || 'light';
+
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute('data-theme', t);
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
+    }
+    try { localStorage.setItem('theme', t); } catch (e) { /* private mode */ }
+  };
+
+  if (themeBtn) {
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', () => applyTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+  }
+
+  /* ---------- Sticky header shadow + scroll progress + back-to-top ---------- */
+  const header   = $('#siteHeader');
+  const toTop    = $('#toTop');
+  const progress = $('#scrollProgress');
 
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle('scrolled', y > 8);
     toTop.classList.toggle('show', y > 520);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
   toTop.addEventListener('click', () => {
@@ -131,6 +157,45 @@
     revealEls.forEach((el) => el.classList.add('in'));
   }
 
+  /* ---------- Count-up metrics (featured case study) ---------- */
+  const counters = $$('[data-count]');
+
+  const runCounter = (el) => {
+    const raw    = el.dataset.count;
+    const target = parseFloat(raw);
+    const suffix = el.dataset.suffix || '';
+    const dec    = (String(raw).split('.')[1] || '').length;
+
+    if (isNaN(target)) return;
+
+    if (prefersReduced) { el.textContent = raw + suffix; return; }
+
+    const dur = 1500;
+    const t0  = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = (target * eased).toFixed(dec) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (counters.length && 'IntersectionObserver' in window && !prefersReduced) {
+    // Start from zero so the count-up is visible when the card scrolls in
+    counters.forEach((el) => { el.textContent = '0' + (el.dataset.suffix || ''); });
+
+    const cio = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        runCounter(entry.target);
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach((el) => cio.observe(el));
+  }
+
   /* ---------- Toast ---------- */
   const toast = $('#toast');
   let toastTimer;
@@ -201,29 +266,46 @@
       return;
     }
 
-    const subject = `SEO enquiry — ${type.value} — ${name.value.trim()}`;
-    const body = [
-      `Name: ${name.value.trim()}`,
-      `Email: ${email.value.trim()}`,
-      `Company: ${company.value.trim() || '—'}`,
-      `Regarding: ${type.value}`,
-      '',
-      message.value.trim()
-    ].join('\n');
+    const btn = form.querySelector('button[type="submit"]');
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
 
-    window.location.href =
-      'mailto:khanmameen117@gmail.com?subject=' +
-      encodeURIComponent(subject) +
-      '&body=' +
-      encodeURIComponent(body);
-
-    note.classList.add('ok');
-    note.textContent = 'Opening your email app — if nothing happens, email khanmameen117@gmail.com directly.';
+    // Post directly to FormSubmit, which delivers the message to khanmameen117@gmail.com
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('submit failed');
+        form.reset();
+        note.classList.add('ok');
+        note.textContent = '✅ Message sent — I\'ll get back to you within one business day.';
+        showToast('Message sent — thanks for reaching out!');
+      })
+      .catch(() => {
+        // Fallback: normal browser POST (still reaches the inbox, redirects back with ?sent=1)
+        form.submit();
+        return;
+      })
+      .finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      });
   });
 
   $$('#contactForm input, #contactForm textarea').forEach((field) => {
     field.addEventListener('input', () => field.classList.remove('invalid'));
   });
+
+  /* ---------- Success landing (fallback POST redirects back with ?sent=1) ---------- */
+  if (new URLSearchParams(window.location.search).get('sent')) {
+    note.classList.add('ok');
+    note.textContent = '✅ Message sent — I\'ll get back to you within one business day.';
+    showToast('Message sent — thanks for reaching out!');
+    history.replaceState(null, '', window.location.pathname);
+  }
 
   /* ---------- Footer year ---------- */
   $('#year').textContent = new Date().getFullYear();

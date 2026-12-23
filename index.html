@@ -27,6 +27,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
+<script>
+/* Set theme before first paint so there is no flash of the wrong colours */
+(function () {
+  try {
+    var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 
@@ -57,6 +70,7 @@
 
 <!-- ============================= NAV ============================= -->
 <header class="site-header" id="siteHeader">
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   <div class="container nav-inner">
 
     <a class="brand" href="#top">
@@ -78,6 +92,10 @@
 
     <div class="nav-actions">
       <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle light / dark theme">
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -194,7 +212,9 @@
         Results-driven SEO Specialist with over <strong>3 years of hands-on experience</strong>
         developing and executing data-backed SEO strategies across diverse industries. I work at the
         intersection of technical health, content intent, and authority — translating raw analytics
-        into prioritized roadmaps that move rankings, traffic, and revenue.
+        into prioritized roadmaps that move rankings, traffic, and revenue. Along the way I've
+        <strong>led SEO teams</strong> and <strong>managed end-to-end projects</strong> for clients
+        across Pakistan and the UAE.
       </p>
     </header>
 
@@ -253,10 +273,43 @@
       </article>
 
     </div>
+
+    <div class="about-facts reveal">
+      <div class="fact">
+        <span class="fact-icon icon-teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>
+        </span>
+        <span class="fact-body">
+          <span class="fact-label">Education</span>
+          <span class="fact-value">Intermediate in Computer Science (ICS)</span>
+          <span class="fact-sub">Govt. College Township, Lahore · 2021 – 2023</span>
+        </span>
+      </div>
+
+      <div class="fact">
+        <span class="fact-icon icon-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        </span>
+        <span class="fact-body">
+          <span class="fact-label">Languages</span>
+          <span class="fact-value">English &amp; Urdu</span>
+          <span class="fact-sub">Written &amp; spoken — client-ready</span>
+        </span>
+      </div>
+
+      <div class="fact">
+        <span class="fact-icon icon-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span class="fact-body">
+          <span class="fact-label">Based in</span>
+          <span class="fact-value">Lahore, Pakistan — PKT (GMT+5)</span>
+          <span class="fact-sub">Open to remote, hybrid &amp; relocation</span>
+        </span>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- ============================= CASE STUDIES ============================= -->
 <section class="section" id="case-studies">
   <div class="container">
 
@@ -265,9 +318,104 @@
       <h2 class="section-title">Multi-industry search impact.</h2>
       <p class="section-lead">
         Five very different markets, one repeatable system: audit the technical foundation,
-        map intent to pages, then build the authority that wins the click.
+        map intent to pages, then build the authority that wins the click — plus a featured
+        case study with verified, tool-sourced numbers.
       </p>
     </header>
+
+    <!-- ===== FEATURED CASE STUDY ===== -->
+    <article class="case-featured reveal">
+
+      <div class="cf-head">
+        <div class="cf-tags">
+          <span class="chip chip-teal">Featured Case Study</span>
+          <span class="chip chip-blue">Tours &amp; Travel · UAE</span>
+        </div>
+        <a class="cf-link" href="https://captaindunes.com" target="_blank" rel="noopener noreferrer">
+          captaindunes.com
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <div class="cf-grid">
+
+        <div class="cf-copy">
+          <h3>Captain Dunes — growing a UAE tour operator on 100% non-branded search</h3>
+          <p class="case-challenge">
+            <strong>Challenge:</strong> rank in the competitive Dubai / UAE tours &amp; travel
+            market against established operators — with <strong>zero branded search demand</strong>
+            (0% branded traffic), meaning every single visit had to be earned organically.
+          </p>
+          <ul class="case-actions">
+            <li>Full technical SEO programme: crawl &amp; indexation cleanup — <strong>255 of 274 pages cleanly indexed</strong> in Google Search Console</li>
+            <li>On-page system across meta tags, headings, schema markup, internal linking and URL optimisation for travel intent</li>
+            <li>Destination &amp; package pages mapped to commercial search intent — <strong>95.8%</strong> of SERP presence in classic organic results</li>
+            <li>Authority building via guest posting, niche directories and outreach — referring domains grew <strong>81 → 337</strong> in 12 months</li>
+            <li>Structured, citable content that earns AI citations — <strong>197 pages cited</strong> across ChatGPT, AI Overviews, AI Mode and Gemini</li>
+          </ul>
+
+          <div class="cf-foot">
+            <span class="cf-sources">
+              Sources: Semrush (Dec 2025) · Ahrefs (Nov 2025 – Oct 2026) · Google Search Console (2026)
+            </span>
+          </div>
+        </div>
+
+        <div class="cf-metrics">
+
+          <div class="cf-metric">
+            <span class="cf-num accent-teal" data-count="85.4" data-suffix="K">85.4K</span>
+            <span class="cf-label">Monthly organic visits <em class="up">+107%</em></span>
+            <span class="cf-src">Semrush</span>
+          </div>
+
+          <div class="cf-metric">
+            <span class="cf-num accent-blue" data-count="4.7" data-suffix="K">4.7K</span>
+            <span class="cf-label">Ranking organic keywords <em class="up">+9.2%</em></span>
+            <span class="cf-src">Semrush</span>
+          </div>
+
+          <div class="cf-metric">
+            <span class="cf-num accent-green" data-count="36">36</span>
+            <span class="cf-label">Authority Score — rated “Good”</span>
+            <span class="cf-src">Semrush</span>
+          </div>
+
+          <div class="cf-metric">
+            <span class="cf-num accent-teal" data-count="337">337</span>
+            <span class="cf-label">Referring domains <em class="up">81 → 337</em></span>
+            <span class="cf-src">Ahrefs · 12 months</span>
+          </div>
+
+          <div class="cf-metric">
+            <span class="cf-num accent-blue" data-count="22.3" data-suffix="K">22.3K</span>
+            <span class="cf-label">Backlinks across 1.3K domains</span>
+            <span class="cf-src">Semrush</span>
+          </div>
+
+          <div class="cf-metric">
+            <span class="cf-num accent-green" data-count="255">255</span>
+            <span class="cf-label">Pages indexed by Google <em class="flat">19 excluded</em></span>
+            <span class="cf-src">Search Console</span>
+          </div>
+
+          <div class="cf-spark" aria-hidden="true">
+            <span class="cf-spark-label">Organic growth trend</span>
+            <svg viewBox="0 0 300 64" preserveAspectRatio="none" class="spark-svg">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(15,118,110,.32)"/>
+                  <stop offset="100%" stop-color="rgba(15,118,110,0)"/>
+                </linearGradient>
+              </defs>
+              <path class="spark-area" d="M0,60 L40,59 L80,58 L120,56 L150,52 L180,44 L210,34 L240,22 L270,12 L300,4 L300,64 L0,64 Z" fill="url(#sparkFill)"/>
+              <path class="spark-line" d="M0,60 L40,59 L80,58 L120,56 L150,52 L180,44 L210,34 L240,22 L270,12 L300,4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </article>
 
     <div class="case-grid">
 
@@ -402,30 +550,51 @@
 
     <header class="section-head reveal">
       <span class="section-eyebrow">Experience</span>
-      <h2 class="section-title">Three years, one compounding skill set.</h2>
+      <h2 class="section-title">From internship to team lead — one compounding skill set.</h2>
       <p class="section-lead">
-        From hands-on execution to leading SEO teams — owning strategy, delivery and reporting
-        across multiple client accounts.
+        Real employment history: hands-on execution at a Lahore-based SEO agency, leading a
+        delivery team at XLR8, and owning strategy for multi-niche client accounts — including
+        UAE travel, e-commerce, packaging and blogging sites.
       </p>
     </header>
 
     <div class="timeline">
 
-      <!-- EDIT: replace company names, dates and bullet points with your real history -->
       <article class="tl-item reveal">
         <div class="tl-marker" aria-hidden="true"></div>
         <div class="tl-card">
           <div class="tl-meta">
-            <span class="chip chip-teal">XLR8</span>
-            <span class="tl-date">Present</span>
+            <span class="chip chip-teal">Proximate Solution · Lahore</span>
+            <span class="tl-date">Nov 2023 – Present <span class="current-dot" aria-hidden="true"></span> Current</span>
+          </div>
+          <h3>SEO Expert</h3>
+          <p class="tl-sub">Multi-niche client delivery — blogging, custom packaging, tours &amp; travel, e-commerce &amp; services</p>
+          <ul class="tl-points">
+            <li>Develop and execute SEO strategies that improve organic traffic, keyword rankings and search visibility across multiple client websites.</li>
+            <li>Own full-spectrum on-page SEO: meta tags, heading structure, schema markup, internal linking, URL optimisation and content recommendations.</li>
+            <li>Run technical SEO audits — resolving crawl and indexing issues, optimising site speed and implementing structured data.</li>
+            <li>Monitor performance with SEMrush, Ahrefs, Screaming Frog, Google Search Console, GA4 and Microsoft Clarity, turning data into continuous optimisation.</li>
+            <li>Build high-quality backlinks through guest posting, niche directories, outreach and partnerships.</li>
+            <li>Collaborate with content teams and developers so SEO best practices ship with every page — and stay current with Google algorithm updates.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-marker" aria-hidden="true"></div>
+        <div class="tl-card">
+          <div class="tl-meta">
+            <span class="chip chip-blue">XLR8 Company · Lahore</span>
+            <span class="tl-date">Aug 2024 – Feb 2025</span>
           </div>
           <h3>SEO Team Lead</h3>
-          <p class="tl-sub">Leading SEO strategy &amp; delivery across client accounts</p>
+          <p class="tl-sub">Planning &amp; leading SEO strategy across multiple concurrent projects</p>
           <ul class="tl-points">
-            <li>Lead and mentor SEO executives, setting priorities, standards and review cycles.</li>
-            <li>Own end-to-end strategy: technical audits, on-page roadmaps and off-page acquisition.</li>
-            <li>Align with developers and content writers to ship fixes without stalling sprints.</li>
-            <li>Translate GA4 / GSC / Ahrefs data into executive-ready performance reporting.</li>
+            <li>Plan, develop and implement SEO strategies for multiple projects — driving higher organic traffic, better rankings and improved conversions.</li>
+            <li>Oversee execution of on-page (meta, headings, internal linking), off-page (backlinks, outreach) and technical SEO (site speed, crawl errors, structured data).</li>
+            <li>Monitor performance using SEMrush, Ahrefs, Google Search Console, Google Analytics and Microsoft Clarity — translating data into actionable improvements.</li>
+            <li>Mentor and guide team members so tasks are completed efficiently and SEO best practices are consistently followed.</li>
+            <li>Collaborate with content creators, designers and developers to integrate SEO into every aspect of project execution.</li>
           </ul>
         </div>
       </article>
@@ -434,33 +603,15 @@
         <div class="tl-marker" aria-hidden="true"></div>
         <div class="tl-card">
           <div class="tl-meta">
-            <span class="chip chip-blue">SEO &amp; Web Agency</span>
-            <span class="tl-date">2 yrs</span>
+            <span class="chip chip-green">Proximate Solution · Lahore</span>
+            <span class="tl-date">Jul 2023 – Oct 2023</span>
           </div>
-          <h3>SEO Specialist</h3>
-          <p class="tl-sub">Multi-niche client delivery — e-commerce, travel, B2B &amp; local</p>
+          <h3>SEO Internship</h3>
+          <p class="tl-sub">SEO fundamentals and advanced practices, hands-on</p>
           <ul class="tl-points">
-            <li>Executed technical and on-page SEO across 20+ sites on WordPress, Shopify and custom builds.</li>
-            <li>Ran keyword research, intent mapping and content briefs for writers and stakeholders.</li>
-            <li>Built and managed off-page link acquisition through outreach and guest posting.</li>
-            <li>Produced monthly audits and clear, prioritised recommendations clients could act on.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="tl-item reveal">
-        <div class="tl-marker" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-meta">
-            <span class="chip chip-green">Freelance / Remote</span>
-            <span class="tl-date">Early career</span>
-          </div>
-          <h3>SEO &amp; Content Consultant</h3>
-          <p class="tl-sub">Independent projects for international clients</p>
-          <ul class="tl-points">
-            <li>Delivered site audits, on-page optimisation and content strategies for small businesses.</li>
-            <li>Grew practical fluency in GA4, Search Console, Screaming Frog and Microsoft Clarity.</li>
-            <li>Learned to communicate technical findings in plain language to non-technical owners.</li>
+            <li>Keyword research, competitive analysis, content structuring and on-page optimisation.</li>
+            <li>Practical use of Ahrefs, Google Search Console and Google Analytics; assisted technical SEO — site audits, crawl error fixes and page speed improvements.</li>
+            <li>Monitored website performance and traffic metrics, supported basic link building, and optimised meta tags and structured data alongside the content team.</li>
           </ul>
         </div>
       </article>
@@ -516,7 +667,7 @@
         <ul class="skill-tags">
           <li>GA4</li><li>Google Search Console</li><li>Looker Studio</li>
           <li>SEMrush</li><li>Ahrefs</li><li>Screaming Frog</li>
-          <li>Microsoft Clarity</li><li>Microsoft Excel</li>
+          <li>Microsoft Clarity</li><li>Microsoft Excel</li><li>AI Search Visibility</li>
         </ul>
       </article>
 
@@ -614,7 +765,16 @@
         </a>
       </aside>
 
-      <form class="contact-form reveal" id="contactForm" novalidate>
+      <form class="contact-form reveal" id="contactForm"
+            action="https://formsubmit.co/khanmameen117@gmail.com"
+            method="POST" novalidate>
+        <!-- FormSubmit: delivers straight to khanmameen117@gmail.com (no server needed) -->
+        <input type="hidden" name="_subject" value="New enquiry — Muhammad Ameen Portfolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://ameen-seo-portfolio.vercel.app/?sent=1">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <div class="field-row">
           <div class="field">
             <label for="fName">Full name</label>
@@ -652,7 +812,7 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
         <p class="form-note" id="formNote" role="status" aria-live="polite">
-          This opens your email app with the message pre-filled — no data leaves your browser.
+          Goes straight to my inbox — I usually reply within one business day.
         </p>
       </form>
 
